@@ -168,7 +168,10 @@
 
 			
 		} 
-		InterfaceUpdateCities(); 
+		var adCount = countAirDefenses(Countries[your_county].cities);
+		updateShieldRings(Countries[your_county].cities, adCount);
+		showAirDefenseTip(adCount);
+		InterfaceUpdateCities();
 
 	});
 		
@@ -319,6 +322,7 @@
 	});
 
 	function resetCountries(){
+		resetAirDefenseUI();
 		for(country in Countries){
 			Countries[country].lose = false;
 			Countries[country].isYou = false;

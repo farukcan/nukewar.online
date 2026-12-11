@@ -91,7 +91,12 @@ Lang.prototype.pack.tr = {
         "Defensive" : "Savunmacı",
         "Start with Launcher. 10% faster reload." : "Fırlatıcı ile başla. %10 hızlı dolum.",
         "Start with Air Defense. 10% faster AD build." : "Hava savunması ile başla. %10 hızlı inşa.",
-        "Strategy selected:" : "Strateji seçildi:"
+        "Strategy selected:" : "Strateji seçildi:",
+        "Air defense ready" : "Hava savunması hazır",
+        "Auto-shoots the next enemy missile aimed at any of your cities" : "Şehirlerinden birine gelen sıradaki düşman füzesini otomatik vurur",
+        "No air defense" : "Hava savunması yok",
+        "Your cities are unprotected" : "Şehirlerin korumasız",
+        "Air defense is automatic: it shoots down the next enemy missile aimed at ANY of your cities, then it is used up." : "Hava savunması otomatiktir: şehirlerinden HERHANGİ BİRİNE gelen sıradaki düşman füzesini vurur, sonra tükenir."
 
     },
     "regex": [

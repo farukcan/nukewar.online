@@ -417,6 +417,8 @@
 		}
 
 
+		$("#mycities").prepend(airDefenseStatusHtml(countAirDefenses(Countries[your_county].cities)));
+
 		$("citycard").click(function(){
 			block_window_click = true;
 			selected_city = $(this).attr('for');

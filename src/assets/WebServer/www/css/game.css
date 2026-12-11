@@ -356,6 +356,28 @@
 			transform: translate(-50%, 0);
 		}
 
+		adstatus {
+			margin-right: 10px;
+			padding: 3px 8px;
+			align-self: center;
+			text-align: center;
+			font-size: 12px;
+			color: white;
+			border-radius: 5px;
+		}
+
+		adstatus small {
+			font-size: 10px;
+		}
+
+		adstatus.adready {
+			background-color: rgba(30,140,70,0.5);
+		}
+
+		adstatus.adnone {
+			background-color: rgba(190,30,30,0.5);
+		}
+
 		citycard {
 			margin-right: 10px;
 			text-align: center;
