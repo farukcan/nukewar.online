@@ -133,6 +133,7 @@
 		<div id="chat" style="display: none;">
 			<button class="btn bugreport" lang="en">Bug Report</button>
 			<button class="btn help" lang="en">Help</button>
+			<div class="hotkeyhint" lang="en">WASD camera | Tab city | Space last event | H home</div>
 			<input type="text" id="chatinput" placeholder="type a message" lang="en">
 			<div id="messages">
 				
@@ -214,12 +215,12 @@
 			</p>
 
 			<table>			
-				<tr id="nukeTd" class="card"><td><img id="nukeButton" height="48px" src="images/nuke.svg" onmouseover="this.src='images/nuke2.svg';" onmouseout="this.src='images/nuke.svg';"/></td><td><span lang="en">Launch nuclear missile from</span> <missileselector id="missilefrom">[ ]</missileselector> <inf>x sec</inf></td></tr>
-				<tr id="clearTd" class="card"><td><img id="clearButton" height="48px" src="images/clear.svg" onmouseover="this.src='images/clear2.svg';" onmouseout="this.src='images/clear.svg';"/></td><td><span lang="en">Repair city</span> <inf>60 sec</inf></td></tr>
-				<tr id="swapTd" class="card"><td><img id="swapButton" height="48px" src="images/swap.svg" onmouseover="this.src='images/swap2.svg';" onmouseout="this.src='images/swap.svg';"/></td><td><span lang="en">Transport city to</span> <cityselector id="cityfrom">[ ]</cityselector> <inf>180 sec</inf></td></tr>
+				<tr id="nukeTd" class="card"><td><kbd class="hotkey">N</kbd><img id="nukeButton" height="48px" src="images/nuke.svg" onmouseover="this.src='images/nuke2.svg';" onmouseout="this.src='images/nuke.svg';"/></td><td><span lang="en">Launch nuclear missile from</span> <missileselector id="missilefrom">[ ]</missileselector> <inf>x sec</inf></td></tr>
+				<tr id="clearTd" class="card"><td><kbd class="hotkey">R</kbd><img id="clearButton" height="48px" src="images/clear.svg" onmouseover="this.src='images/clear2.svg';" onmouseout="this.src='images/clear.svg';"/></td><td><span lang="en">Repair city</span> <inf>60 sec</inf></td></tr>
+				<tr id="swapTd" class="card"><td><kbd class="hotkey">T</kbd><img id="swapButton" height="48px" src="images/swap.svg" onmouseover="this.src='images/swap2.svg';" onmouseout="this.src='images/swap.svg';"/></td><td><span lang="en">Transport city to</span> <cityselector id="cityfrom">[ ]</cityselector> <inf>180 sec</inf></td></tr>
 
-				<tr id="buildTd" class="card"><td><img id="buildButton" height="48px" src="images/build.svg" onmouseover="this.src='images/build2.svg';" onmouseout="this.src='images/build.svg';"/></td><td><span lang="en">Build nuclear missile launcher</span><inf>240 sec</inf></td></tr>
-				<tr id="defenseTd" class="card"><td><img id="defenseButton" height="48px" src="images/airdefenseM.svg" onmouseover="this.src='images/airdefenseM2.svg';" onmouseout="this.src='images/airdefenseM.svg';"/></td><td><span lang="en">Build air defense</span><inf>240 sec</inf></td></tr>
+				<tr id="buildTd" class="card"><td><kbd class="hotkey">B</kbd><img id="buildButton" height="48px" src="images/build.svg" onmouseover="this.src='images/build2.svg';" onmouseout="this.src='images/build.svg';"/></td><td><span lang="en">Build nuclear missile launcher</span><inf>240 sec</inf></td></tr>
+				<tr id="defenseTd" class="card"><td><kbd class="hotkey">F</kbd><img id="defenseButton" height="48px" src="images/airdefenseM.svg" onmouseover="this.src='images/airdefenseM2.svg';" onmouseout="this.src='images/airdefenseM.svg';"/></td><td><span lang="en">Build air defense</span><inf>240 sec</inf></td></tr>
 			</table>
 
 			<div>

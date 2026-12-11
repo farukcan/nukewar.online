@@ -3,6 +3,9 @@
 	//
 
 
+	// Last rocket launch / explosion position (GPos), used by the "jump to last event" hotkey
+	var lastEventGPos = null;
+
 	function Rocket( config ){
 		var date = Date.now();
 		if( typeof(config.start) == 'string' ){
@@ -15,6 +18,7 @@
 			this.startPoint = config.start; // gpos
 			this.targetPoint = config.target ; // gpos
 		}
+		lastEventGPos = this.targetPoint;
 		this.distance = this.startPoint.distanceBetween(this.targetPoint,RocketController.standarts.realWorld);
 		this.currentDistance = this.distance; // gpos.distance(gpos)
 		this.launchTime = date; // date

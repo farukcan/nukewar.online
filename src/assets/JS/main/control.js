@@ -65,6 +65,10 @@
 		fixcamera_r();
 	}
 
+	// Keyboard pan: set of active directions {lat:-1|0|1, lon:-1|0|1}, written by hotkeys.js
+	var panKeys = { lat : 0, lon : 0 };
+	var panDegreesPerSecond = 40;
+
 	var old_mouse_pos = new THREE.Vector2();
 	var camera_gpos = new GPos(41.008238,28.978359);
 	var camera_sens = 5000;
@@ -89,6 +93,19 @@
 				camera_gpos.lon = camera.target.position.lon;
 			}
 
+		}else if(panKeys.lat !== 0 || panKeys.lon !== 0){
+			if(camera.follow && camera.target && camera.target.position){
+				camera_gpos.lat = camera.target.position.lat;
+				camera_gpos.lon = camera.target.position.lon;
+			}
+			// scale by zoom so panning feels the same when close to the surface
+			var panStep = panDegreesPerSecond * Time.deltaTime * (camera_r - world_r) ;
+			camera_gpos.lat += panKeys.lat * panStep;
+			// lon degrees shrink towards the poles; clamp so panning never stalls or explodes
+			var lonScale = Math.max(Math.cos(camera_gpos.lat * Math.PI / 180), 0.2);
+			camera_gpos.lon += panKeys.lon * panStep / lonScale;
+			camera_gpos.limit();
+			camera.follow = false;
 		}else{
 			camera_gpos.lon+=Time.deltaTime/10;
 			camera_gpos.limit();
@@ -98,7 +115,9 @@
 			camera.position.lerp(camera.target.position.toVector3(camera_r),Time.deltaTime);
 
 		}else{
-			camera.position.lerp( camera_gpos.toVector3(camera_r) , Time.deltaTime);
+			// follow the pan target tightly while a pan key is held, smoothly otherwise
+			var lerpRate = (panKeys.lat !== 0 || panKeys.lon !== 0) ? 8 : 1;
+			camera.position.lerp( camera_gpos.toVector3(camera_r) , Math.min(1, Time.deltaTime*lerpRate));
 		}
 
 		old_mouse_pos.copy(mouse.position);

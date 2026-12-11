@@ -379,6 +379,10 @@
 						var html="<citycard for='"+cityname+"'>";
 					}
 
+					// badge number matches the 1-9 hotkey (own city order, bombed ones included)
+					var ownIndex = $("#mycities citycard").length;
+					if(ownIndex < 9)
+						html+= "<kbd class='hotkey'>"+(ownIndex+1)+"</kbd>";
 					html+= "<h1>"+cityname+"</h1>";
 
 					var buiding = false;
@@ -573,6 +577,41 @@
 		}
 	}
 
+	function InterfaceCardActive(cardId){
+		return $("#"+cardId).data("state") === "active";
+	}
+
+	function InterfaceActionNuke(){
+		if(!InterfaceCardActive("nukeTd")) return;
+		socket.emit('launch nuclear missile',{
+			target : selected_city,
+			from : $("#missilefrom select").val()
+		});
+	}
+
+	function InterfaceActionRepair(){
+		if(!InterfaceCardActive("clearTd")) return;
+		socket.emit('clear area',selected_city);
+	}
+
+	function InterfaceActionTransport(){
+		if(!InterfaceCardActive("swapTd")) return;
+		socket.emit('transport',{
+			target : selected_city,
+			from : $("#cityfrom select").val()
+		});
+	}
+
+	function InterfaceActionBuild(){
+		if(!InterfaceCardActive("buildTd")) return;
+		socket.emit('build missile launcher',selected_city);
+	}
+
+	function InterfaceActionDefense(){
+		if(!InterfaceCardActive("defenseTd")) return;
+		socket.emit('build air defense',selected_city);
+	}
+
 	function Exit(){
 		socket.emit('exit');
 	}
@@ -601,40 +640,13 @@
 		});
 
 
-		$("#nukeButton").click(function(){
-			if($("#nukeTd").data("state") !== "active") return;
-			block_window_click = true;
-			socket.emit('launch nuclear missile',{
-				target : selected_city,
-				from : $("#missilefrom select").val()
-			});
-		});
+		$("#nukeButton").click(function(){ block_window_click = true; InterfaceActionNuke(); });
+		$("#clearButton").click(function(){ block_window_click = true; InterfaceActionRepair(); });
+		$("#swapButton").click(function(){ block_window_click = true; InterfaceActionTransport(); });
+		$("#buildButton").click(function(){ block_window_click = true; InterfaceActionBuild(); });
+		$("#defenseButton").click(function(){ block_window_click = true; InterfaceActionDefense(); });
 
-		$("#clearButton").click(function(){
-			if($("#clearTd").data("state") !== "active") return;
-			block_window_click = true;
-			socket.emit('clear area',selected_city);
-		});
-
-		$("#swapButton").click(function(){
-			if($("#swapTd").data("state") !== "active") return;
-			block_window_click = true;
-			socket.emit('transport',{
-				target : selected_city,
-				from : $("#cityfrom select").val()
-			});
-		});
-
-		$("#buildButton").click(function(){
-			if($("#buildTd").data("state") !== "active") return;
-			block_window_click = true;
-			socket.emit('build missile launcher',selected_city);
-		});
-		$("#defenseButton").click(function(){
-			if($("#defenseTd").data("state") !== "active") return;
-			block_window_click = true;
-			socket.emit('build air defense',selected_city);
-		});
+		$("missileselector, cityselector").on("change","select",function(){ this.blur(); });
 
 		$("missileselector").click(function(){
 			block_window_click = true;
@@ -670,13 +682,6 @@
 		});
 
 
-		$(window).keyup(function(e){ 
-		    var code = e.which; // recommended to use e.which, it's normalized across browsers
-		    if(code==13){
-		    	e.preventDefault();
-		        $("#chatinput").focus();
-		    } 
-		});
 		setInterval(InterfaceLoop,1000);
 	});
 

@@ -6,6 +6,7 @@
 
 	function Explosion( config ){
 		this.gpos = new GPos(config.lat,config.lon);
+		lastEventGPos = this.gpos;
 		this.onAir = config.onAir;
 		this.h =  world_r+.03;
 		if(this.onAir)

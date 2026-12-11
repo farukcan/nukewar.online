@@ -34,6 +34,7 @@ Settings.JSBuilder = {
 				"src/assets/JS/main/language.js",
 				"src/assets/JS/main/statics.js",
 				"src/assets/JS/main/control.js",
+				"src/assets/JS/main/hotkeys.js",
 				"src/assets/JS/main/late.js",
 			],
 			to : "src/assets/WebServer/www/game.js",

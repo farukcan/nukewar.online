@@ -89,6 +89,7 @@ Lang.prototype.pack.tr = {
         "Cancelled ..." : "İptal edildi ...",
         "Cancel" : "İptal Et",
         "Help" : "Yardım",
+        "WASD camera | Tab city | Space last event | H home" : "WASD kamera | Tab şehir | Boşluk son olay | H merkez",
         "You should destroy this city if the enemy's command center is here" : "Eğer düşmanın komuta merkezi buradaysa bu şehri yoketmelisiniz",
         "Choose Your Strategy" : "Stratejinizi Seçin",
         "Aggressive" : "Saldırgan",
