@@ -365,24 +365,31 @@
 
 		adstatus {
 			margin-right: 10px;
-			padding: 3px 8px;
-			align-self: center;
+			padding: 3px;
+			min-width: 50px;
 			text-align: center;
-			font-size: 12px;
+			font-size: 13px;
 			color: white;
 			border-radius: 5px;
+			cursor: help;
 		}
 
-		adstatus small {
-			font-size: 10px;
+		adstatus h1 {
+			margin: 0px;
+			margin-top: 2px;
+			padding: 0px;
+			font-size: 14px;
+			color: white;
 		}
 
 		adstatus.adready {
-			background-color: rgba(30,140,70,0.5);
+			background-color: rgba(30,140,70,0.35);
+			border: 1px solid rgba(80,255,140,0.7);
 		}
 
 		adstatus.adnone {
-			background-color: rgba(190,30,30,0.5);
+			background-color: rgba(190,30,30,0.35);
+			border: 1px solid rgba(255,80,80,0.7);
 		}
 
 		#idlestatus {

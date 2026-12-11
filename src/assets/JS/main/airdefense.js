@@ -51,9 +51,13 @@
 	}
 
 	function airDefenseStatusHtml(count){
-		if(count > 0)
-			return "<adstatus class='adready'><span lang='en'>Air defense ready</span>: " + count + "<br/><small lang='en'>Auto-shoots the next enemy missile aimed at any of your cities</small></adstatus>";
-		return "<adstatus class='adnone'><span lang='en'>No air defense</span><br/><small lang='en'>Your cities are unprotected</small></adstatus>";
+		var ready = count > 0;
+		var tooltip = ready
+			? translate("Air defense ready") + ": " + translate("Auto-shoots the next enemy missile aimed at any of your cities")
+			: translate("No air defense") + ": " + translate("Your cities are unprotected");
+		return "<adstatus class='" + (ready ? "adready" : "adnone") + "' title='" + tooltip + "'>"
+			+ "<img src='images/airdefense.svg' width='18px' /> <b>&times;" + count + "</b>"
+			+ "<h1 lang='en'>Air defense</h1></adstatus>";
 	}
 
 	function showAirDefenseTip(count){

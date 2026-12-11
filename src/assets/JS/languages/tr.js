@@ -97,6 +97,7 @@ Lang.prototype.pack.tr = {
         "Start with Launcher. 10% faster reload." : "Fırlatıcı ile başla. %10 hızlı dolum.",
         "Start with Air Defense. 10% faster AD build." : "Hava savunması ile başla. %10 hızlı inşa.",
         "Strategy selected:" : "Strateji seçildi:",
+        "Air defense" : "Hava savunması",
         "Air defense ready" : "Hava savunması hazır",
         "Auto-shoots the next enemy missile aimed at any of your cities" : "Şehirlerinden birine gelen sıradaki düşman füzesini otomatik vurur",
         "No air defense" : "Hava savunması yok",
