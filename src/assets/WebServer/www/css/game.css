@@ -216,6 +216,13 @@
 			font-family: 'Orbitron', sans-serif;
 		}
 
+		#logo3d {
+			width: 64px;
+			height: 64px;
+			margin-right: 5px;
+			vertical-align: middle;
+		}
+
 		slogan {
 			color: white;
 			font-style: italic;

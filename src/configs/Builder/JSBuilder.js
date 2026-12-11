@@ -30,6 +30,7 @@ Settings.JSBuilder = {
 				"src/assets/JS/main/effects.js",
 				"src/assets/JS/main/client.js",
 				"src/assets/JS/main/interface.js",
+				"src/assets/JS/main/logo3d.js",
 				"src/assets/JS/main/language.js",
 				"src/assets/JS/main/statics.js",
 				"src/assets/JS/main/control.js",
