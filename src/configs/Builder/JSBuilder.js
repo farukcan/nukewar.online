@@ -20,6 +20,7 @@ Settings.JSBuilder = {
 				"src/assets/JS/main/sounds.js",
 				"src/assets/JS/main/ui.js",
 				"src/assets/JS/main/airdefense.js",
+				"src/assets/JS/main/readyalerts.js",
 				"src/assets/JS/main/flares.js",
 				"src/assets/JS/main/sun.js",
 				"src/assets/JS/main/world.js",

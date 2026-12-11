@@ -326,6 +326,7 @@
 
 	function resetCountries(){
 		resetAirDefenseUI();
+		resetReadyAlerts();
 		for(country in Countries){
 			Countries[country].lose = false;
 			Countries[country].isYou = false;

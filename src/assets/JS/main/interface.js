@@ -447,6 +447,7 @@
 			$("#status").append("<center><hr/><countdown class='tcount' to='"+Countries[your_county].busy+"' trigger='InterfaceOnSelectCity(true)'></countdown><br/>"+cancelbtn+"<hr/></center>") ;
 
 			$(".cancelMove").click(function(){
+				muteMoveReady();
 				socket.emit('cancel move');
 			});
 		}
@@ -454,6 +455,8 @@
 		if(Date.now() < ceasefire_ends - _diff && game_status === "playing"){
 			$("#status").prepend('<center><b><span lang="en">Ceasefire ends in</span> <countdown to="'+(ceasefire_ends - _diff)+'" trigger="InterfaceUpdateStatus()"></countdown></b></center>');
 		}
+
+		$("#status").append('<div id="idlestatus"></div>');
 
 		var outcoming = getOutComingRockets();
 		var incoming = getInComingRockets();
@@ -732,6 +735,9 @@
 			if(remain<0)
 				eval(e.attr('trigger'));
 		});
+
+		if(currentState === 'game')
+			ReadyAlertsTick();
 
 		// Refresh button states every second (for time-based updates like missile launcher ready).
 		// Selectors must be refreshed BEFORE cards, because InterfaceUpdateCards reads the

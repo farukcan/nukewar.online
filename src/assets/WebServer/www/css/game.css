@@ -378,6 +378,13 @@
 			background-color: rgba(190,30,30,0.5);
 		}
 
+		#idlestatus {
+			text-align: center;
+			font-size: 12px;
+			color: white;
+			margin: 4px 0;
+		}
+
 		citycard {
 			margin-right: 10px;
 			text-align: center;

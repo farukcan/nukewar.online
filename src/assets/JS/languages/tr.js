@@ -100,7 +100,14 @@ Lang.prototype.pack.tr = {
         "Auto-shoots the next enemy missile aimed at any of your cities" : "Şehirlerinden birine gelen sıradaki düşman füzesini otomatik vurur",
         "No air defense" : "Hava savunması yok",
         "Your cities are unprotected" : "Şehirlerin korumasız",
-        "Air defense is automatic: it shoots down the next enemy missile aimed at ANY of your cities, then it is used up." : "Hava savunması otomatiktir: şehirlerinden HERHANGİ BİRİNE gelen sıradaki düşman füzesini vurur, sonra tükenir."
+        "Air defense is automatic: it shoots down the next enemy missile aimed at ANY of your cities, then it is used up." : "Hava savunması otomatiktir: şehirlerinden HERHANGİ BİRİNE gelen sıradaki düşman füzesini vurur, sonra tükenir.",
+        "Construction finished" : "İnşaat bitti",
+        "Your move is ready." : "Hamlen hazır.",
+        "Nuclear missile ready" : "Nükleer füze hazır",
+        "Idle" : "Boşta",
+        "Move" : "Hamle",
+        "Ready launchers" : "Hazır fırlatıcılar",
+        "none" : "yok"
 
     },
     "regex": [
