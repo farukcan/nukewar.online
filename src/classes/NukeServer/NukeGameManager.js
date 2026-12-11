@@ -134,6 +134,12 @@ var NukeGameManager = {
 					else if(this.Moves[i].ends < Date.now() || (this.Moves[i].intercepted && this.Moves[i].interceptTime < Date.now())){
 						var Move = this.Moves[i];
 
+						// Non-rocket moves of a defeated country must not change the world (no resurrection)
+						if(Move.type != "rocket" && this.Countries[Move.country].lose){
+							this.Moves.splice(i,1);
+							continue;
+						}
+
 						if(Move.type == "rocket"){
 
 							if(Move.intercepted){
