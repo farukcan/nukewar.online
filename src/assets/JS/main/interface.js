@@ -701,7 +701,7 @@
 
 			var p = Math.round(( 1 - (rocket.arriveTime-Date.now() ) / (rocket.arriveTime-rocket.launchTime) )*100);
 
-			e.setProgressBar(p,rocket.target+" "+RemainTime(rocket.arriveTime-Date.now()));
+			e.setProgressBar(p,"<small class='rocketfrom'>"+rocket.start+"</small> &rarr; "+rocket.target+" "+RemainTime(rocket.arriveTime-Date.now()));
 
 		});
 

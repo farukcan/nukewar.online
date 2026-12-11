@@ -474,6 +474,22 @@
 			font-family: 'Orbitron', sans-serif;
 		}
 
+		.progressbar .progresslabel {
+			white-space: nowrap;
+			overflow: hidden;
+			text-overflow: ellipsis;
+		}
+
+		.rocketfrom {
+			display: inline-block;
+			max-width: 40%;
+			overflow: hidden;
+			text-overflow: ellipsis;
+			vertical-align: bottom;
+			font-size: 10px;
+			opacity: 0.75;
+		}
+
 		#gameover {
 			position: absolute;
 			top: 50%;
