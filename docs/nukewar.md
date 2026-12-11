@@ -106,6 +106,8 @@ https://www.transparenttextures.com/
 * 3 el sonra nükleer olarak vurulmuş yer kullanılabilir.
 
 
+* Oyun başladıktan sonra 30 sn ateşkes vardır (`NukewarStandarts.CeasefireTime`): füze atılamaz, inşa/taşı/onar serbesttir. Başlangıç nükleer silahları ateşkes bitince kullanılabilir (`usable = Game.ceasefireEnds`).
+
 ### Hamleler
 
 * **Taşı(swap)** : 3 dk (Şehirlerdeki varlıkları değiştirir.)

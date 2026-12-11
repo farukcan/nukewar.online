@@ -45,6 +45,7 @@ var NukeGameManager = {
 					}
 				}
 				data.Status = this.Status;
+				data.ceasefireEnds = this.ceasefireEnds;
 				NukeGameServer.io.to(this.room).emit("global data",data);
 			},
 			Notice : function(msg){
@@ -375,7 +376,7 @@ var NukeGameManager = {
 					for(var n in Country.cities){
 						var launcherCity = Country.cities[n];
 						if(!launcherCity.bombed && launcherCity.build && launcherCity.build.type === "nuclear"){
-							if(launcherCity.build.usable < Date.now()){
+							if(launcherCity.build.usable < Date.now() && Date.now() >= this.ceasefireEnds){
 								var enemy = this.getEnemy(countryname);
 								if(enemy !== "none"){
 								var to = this.getEnemyCity(enemy);
@@ -509,10 +510,17 @@ var NukeGameManager = {
 
 		var start_time= 15000;
 
+		// No rocket can be launched until the ceasefire ends (launchers start locked)
+		Game.ceasefireEnds = Date.now() + start_time + NukewarStandarts.CeasefireTime;
+
 		setTimeout(function () {
 			Game.Status = "playing";
 			Game.SendGlobalData();
 		},start_time)
+
+		setTimeout(function () {
+			Game.Notice('<b lang="en">Ceasefire ended</b>');
+		},start_time + NukewarStandarts.CeasefireTime)
 
 		for(var c in Game.Countries){
 			Game.Countries[c].socket = players[p_index];
@@ -546,7 +554,7 @@ var NukeGameManager = {
 				if(cities[c_index] == "nuclear" ){
 					Game.Countries[c].cities[ct].build = {
 						type : "nuclear",
-						usable : 0
+						usable : Game.ceasefireEnds
 					};
 				}else if(cities[c_index] == "airdefense" ){
 					Game.Countries[c].cities[ct].build = {

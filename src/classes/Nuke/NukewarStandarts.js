@@ -6,5 +6,6 @@ var NukewarStandarts = {
 	BuildCost : (4*_r$) ,
 	ClearCost : (3*_r$) ,
 	AirDefenseCost : (4*_r$),
-	MatchmakingTimeout : 10000
+	MatchmakingTimeout : 10000,
+	CeasefireTime : 30000
 };

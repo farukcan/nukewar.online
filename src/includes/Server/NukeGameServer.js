@@ -212,6 +212,9 @@ NukeGameServer.io.on('connection',function(socket){
 		// oyun başlamamışsa roket fırlatılamaz
 		if(socket.Game.Status == "start") return socket.Notice("<err lang='en'>Game has not started yet</err>");
 
+		// ateşkes sürüyorsa roket fırlatılamaz
+		if(Date.now() < socket.Game.ceasefireEnds) return socket.Notice("<err lang='en'>Ceasefire is active, please wait</err>");
+
 		// from geçerliyse ve orada nuke varsa
 		if(!from.build || from.build.type != "nuclear" ) return socket.Notice("<err lang='en'>City has no nuclear launcher</err>");
 
@@ -428,7 +431,7 @@ NukeGameServer.io.on('connection',function(socket){
 			var city = Country.cities[ct];
 			if(city.build && city.build.type !== "center"){
 				if(newBuildType === "nuclear"){
-					city.build = { type: "nuclear", usable: 0 };
+					city.build = { type: "nuclear", usable: socket.Game.ceasefireEnds };
 				}else{
 					city.build = { type: "airdefense" };
 				}

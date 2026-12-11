@@ -129,11 +129,14 @@
 
 
 	var game_status="start";
+	var ceasefire_ends=0;
 	socket.on('global data', function(data){
 		Countries = $.extend(true,Countries,data.Countries);
 		game_status = data.Status;
+		ceasefire_ends = data.ceasefireEnds || 0;
 		if(game_status === "playing"){
 			$("#strategy_select").fadeOut(500);
+			InterfaceUpdateStatus();
 		}
 		InterfaceUpdateCities();
 		InterfaceUpdateCards();

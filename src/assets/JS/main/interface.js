@@ -133,7 +133,10 @@
 				// froma göre uygunluk
 				if(!city.bombed){
 					var from = getCity($("#missilefrom select").val());
-					if(from && from.build && from.build.usable < Date.now()){
+					if(Date.now() < ceasefire_ends - _diff){
+						InterfaceMakeCardPassive("nuke");
+						InterfaceSetInfo('nuke',translate('Ceasefire is active'));
+					}else if(from && from.build && from.build.usable < Date.now()){
 						InterfaceMakeCardActive("nuke");
 						InterfaceSetInfo('nuke',RemainTime(RocketController.calcTime(from,city)));
 					}else{
@@ -448,6 +451,9 @@
 			});
 		}
 
+		if(Date.now() < ceasefire_ends - _diff && game_status === "playing"){
+			$("#status").prepend('<center><b><span lang="en">Ceasefire ends in</span> <countdown to="'+(ceasefire_ends - _diff)+'" trigger="InterfaceUpdateStatus()"></countdown></b></center>');
+		}
 
 		var outcoming = getOutComingRockets();
 		var incoming = getInComingRockets();
